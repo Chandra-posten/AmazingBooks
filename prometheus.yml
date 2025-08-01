@@ -1,0 +1,53 @@
+# Prometheus configuration for Amazing Books Microservices
+global:
+  scrape_interval: 15s # Set the scrape interval to every 15 seconds
+  evaluation_interval: 15s # Evaluate rules every 15 seconds
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - alertmanager:9093
+
+# A scrape configuration containing exactly one endpoint to scrape:
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Eureka Server
+  - job_name: 'eurekaserverms'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['eurekaserverms:8761']
+    scrape_interval: 60s
+
+  # OAuth2 Authorization Server
+  - job_name: 'authserver'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['authserver:9000']
+    scrape_interval: 60s
+
+  # Bookms Service
+  - job_name: 'bookms'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['bookms:8083']
+    scrape_interval: 60s
+
+  # Issuerms Service
+  - job_name: 'issuerms'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['issuerms:8084']
+    scrape_interval: 60s
+
+  # API Gateway
+  - job_name: 'api-gateway-ms'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['api-gateway-ms:8081']
+    scrape_interval: 60s
